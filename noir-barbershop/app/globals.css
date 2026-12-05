@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #0b0b0c;
+}
+
+body {
+  background: #0b0b0c;
+  color: #f2ede4;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+::selection {
+  background: #b59a62;
+  color: #0b0b0c;
+}
+
+/* Появление блоков при прокрутке */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Тонкая линия, которая «прорисовывается» */
+.line-draw {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.line-draw.is-visible {
+  transform: scaleX(1);
+}
+
+/* Анимации первого экрана */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(42px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  opacity: 0;
+  animation: rise 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.drift {
+  animation: drift 2.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes pulse-line {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.scroll-cue {
+  transform-origin: top;
+  animation: pulse-line 2.4s ease-in-out infinite;
+}
+
+/* Контурный текст для крупной типографики */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 237, 228, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .line-draw,
+  .rise,
+  .drift,
+  .scroll-cue {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
