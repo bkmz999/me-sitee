@@ -1,0 +1,14 @@
+# The Next.js app lives in the noir-barbershop/ subfolder.
+[build]
+  base = "noir-barbershop"
+  # Install dependencies explicitly so the build works even when the
+  # environment doesn't install them before running the command.
+  command = "npm install && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Netlify's Next.js runtime: serves the pages, image optimisation and routes.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
